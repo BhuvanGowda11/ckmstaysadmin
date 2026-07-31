@@ -1,0 +1,6 @@
+{
+  "name": "Luxury Stays & Tours Admin Portal",
+  "description": "Comprehensive hospitality and tourism admin dashboard for resorts, homestays, travel packages, bookings, revenue analytics, content, and system settings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

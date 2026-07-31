@@ -1,0 +1,145 @@
+{
+  "entities": {
+    "Resort": {
+      "title": "Resort",
+      "description": "Luxury resort property details and pricing",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "tagline": { "type": "string" },
+        "location": { "type": "string" },
+        "stateRegion": { "type": "string" },
+        "description": { "type": "string" },
+        "coverImage": { "type": "string" },
+        "isPublished": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "location"]
+    },
+    "Homestay": {
+      "title": "Homestay",
+      "description": "Homestay property details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "location": { "type": "string" },
+        "hostName": { "type": "string" },
+        "isPublished": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" }
+      },
+      "required": ["id", "name"]
+    },
+    "TravelPackage": {
+      "title": "TravelPackage",
+      "description": "Curated travel tour packages",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "destination": { "type": "string" },
+        "durationDays": { "type": "number" },
+        "isPublished": { "type": "boolean" }
+      },
+      "required": ["id", "title"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Customer reservations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "bookingNumber": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "status": { "type": "string" },
+        "paymentStatus": { "type": "string" },
+        "totalAmount": { "type": "number" }
+      },
+      "required": ["id", "bookingNumber"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer profiles and loyalty stats",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" }
+      },
+      "required": ["id", "email"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Property reviews and feedback",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "propertyName": { "type": "string" },
+        "customerName": { "type": "string" },
+        "rating": { "type": "number" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "rating"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Discount codes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "discountValue": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "code"]
+    }
+  },
+  "firestore": {
+    "/resorts/{resortId}": {
+      "schema": { "$ref": "#/entities/Resort" },
+      "description": "Collection of resorts"
+    },
+    "/homestays/{homestayId}": {
+      "schema": { "$ref": "#/entities/Homestay" },
+      "description": "Collection of homestays"
+    },
+    "/packages/{packageId}": {
+      "schema": { "$ref": "#/entities/TravelPackage" },
+      "description": "Collection of tour packages"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Collection of bookings"
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Collection of customer records"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Collection of guest reviews"
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Collection of promotional coupons"
+    },
+    "/cms/{cmsDocId}": {
+      "schema": "CMSContent",
+      "description": "CMS page content configurations"
+    },
+    "/settings/{settingsDocId}": {
+      "schema": "Settings",
+      "description": "Admin settings and configurations"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "SystemNotification",
+      "description": "System alerts and notifications"
+    }
+  }
+}
